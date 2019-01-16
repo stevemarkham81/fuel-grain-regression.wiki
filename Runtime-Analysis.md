@@ -1,6 +1,6 @@
 On my 2014-era Mac Mini hardware, LinuxMint 18, Octave 4.2.2, the complex fuel grain regression run-times for various resolutions and target_dts are shown below:
 
-![Runtime Analysis Plot](https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/runtime_analysis.png)
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/runtime_analysis.png" width="400"/>
 
 Notice the ~16x increase in runtime per iteration when moving from ~1000 pixels per side to ~2000 pixels per side. This makes some intuitive sense, since doubling the line resolution quadruples the overall resolution as well as quadrupling the size of the disk filter used for regression.
 
@@ -11,3 +11,5 @@ This gives us a clue about one potential speed-up--use shorter dt values. Cuttin
 The solid lines are the regressed fuel grain boundaries as computed with dt=1.0s, with a line plotted every 4s of cumulative time (ie, every 4th iteration). The dashed lines are the boundaries as computed with dt=0.5s (this time plotting only every 8th iteration).
 
 Intuitively, it makes sense that the "smoothing" would be larger for the larger dt. Without a physical fuel grain to compare to, it is not clear which dt is more accurate, so for practical purposes we might choose the shorter dt. How short dt can get before the results definitely look "wrong" is still open.
+
+In order to make the regression more physically accurate, a threshold is used during the image processing step. In order to maintain the desired regression rate when using a threshold, the disk filter's radius is increased, which naturally will slow down the process. So, while the threshold isn't always flexible (since it determines physical accuracy) a smaller threshold will run faster than a large one.
