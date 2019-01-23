@@ -20,5 +20,5 @@ For most real-world fuel grain geometries, we can rely on the symmetry of the ge
 
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/quartered_approach_comparison_symmetric.png" width="500"/>
 
-Note the slight difference in the "replicate" image at x=0cm and also at y=cm, which is where the boundary line crosses the quadrant edge. By using "symmetric" padding the difference is eliminated.
+Note the slight difference in the "replicate" image at x=0cm and also at y=0cm, which is where the boundary line crosses the quadrant edge. By using "symmetric" padding the difference is eliminated.
 
