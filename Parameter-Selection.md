@@ -19,7 +19,12 @@ There is a tradeoff between runtime (lower resolution is faster) and accuracy (p
 
 ### Time Step
 
-The timestep used for regression, dt, is not a tradeoff. Smaller dt should in principle be more accurate, and it also happens to run faster. However, dt and the threshold interact in determining how much smoothing of corners takes place (higher threshold and smaller dt both cause more smoothing). Again, without a physical FG to compare against it is hard to know which settings are most accurate, but from a runtime perspective it is better to achieve smoothing via small dt than large threshold.  From a port area point of view, there is no additional benefit to decreasing dt below about 0.2s, but again for runtime reasons a smaller value might still make sense.
+The timestep used for regression, dt, is not a simple tradeoff. Smaller dt should in principle be more accurate, and it also happens to run faster up to a point. Runtime appears to be minimized by a dt of about 0.5s, with higher resolution benefitting from smaller disk filters (ie, even lower dt is beneficial), and lower resolution bitmaps benefitting from fewer iterations to burn-through (ie, dt even higher than 0.5s is benefitical).
+
+It is important to note that dt and the threshold interact in determining how much smoothing of corners takes place (higher threshold and smaller dt both cause more smoothing). Again, without a physical FG to compare against it is hard to know which settings are most accurate. From a port area point of view, it appears that minimizing runtime coincides with maximizing regression rate (which makes sense--fewer regression steps is good). 
 
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_area_plot.png" width="300"/>
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_boundary_plot.png" width="300"/>
+
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_area_plot_2047.png" width="300"/>
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_boundary_plot_2047.png" width="300"/>
