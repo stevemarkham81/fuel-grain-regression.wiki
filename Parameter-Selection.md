@@ -9,3 +9,10 @@ The core of the technique is to apply a smoothing disk filter to a B&W image, an
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/threshold_sweep_6s_full.png" width="300"/>
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/threshold_sweep_6s_zoom1.png" width="300"/>
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/threshold_sweep_6s_zoom2.png" width="300"/>
+
+### Resolution
+
+There is a tradeoff between runtime (lower resolution is faster) and accuracy (presumably higher resolution is more accurate).  How much resolution is enough?  Here are some plots indicating that there is very little difference in opening area between 4095 and 8191, and even less between 16383 (see the dt=0.5s, Th=0 plot).
+
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/resolution_plot_0p5s_0p00.png" width="300"/>
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/resolution_plot_0p5s_0p35.png" width="300"/>
