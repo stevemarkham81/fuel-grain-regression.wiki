@@ -16,3 +16,10 @@ There is a tradeoff between runtime (lower resolution is faster) and accuracy (p
 
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/resolution_plot_0p5s_0p00.png" width="300"/>
 <img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/resolution_plot_0p5s_0p35.png" width="300"/>
+
+### Time Step
+
+The timestep used for regression, dt, is not a tradeoff. Smaller dt should in principle be more accurate, and it also happens to run faster. However, dt and the threshold interact in determining how much smoothing of corners takes place (higher threshold and smaller dt both cause more smoothing). Again, without a physical FG to compare against it is hard to know which settings are most accurate, but from a runtime perspective it is better to achieve smoothing via small dt than large threshold.  From a port area point of view, there is no additional benefit to decreasing dt below about 0.2s, but again for runtime reasons a smaller value might still make sense.
+
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_area_plot.png" width="300"/>
+<img src="https://github.com/stevemarkham81/fuel-grain-regression/blob/master/img/dt_boundary_plot.png" width="300"/>
